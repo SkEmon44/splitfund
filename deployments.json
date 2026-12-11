@@ -1,0 +1,52 @@
+{
+  "demoCampaigns": [
+    {
+      "approveTx": "0x5e3d14d8f8874fe76ca8193e9c50d29088d196844a0908e81e9dcba1e30b510e",
+      "beneficiary": "0x7da94452e0366341f703ED74ac5856DdD301310C",
+      "createTx": "0x4728691ab2219a5e7acf82d18abe9e1b52e2681f4ae97433208c29f3e861f26d",
+      "goal": "3.0 tUSD8",
+      "id": 0,
+      "kind": "main demo (settled goal-missed, refunded)",
+      "matchAmount": "1.0 tUSD8 (via agent matcher, live mode)",
+      "matchCap": "1.5 tUSD8",
+      "matchTx": "0x48b5ab675d2a468bb7d5a7e9125ff77a162e85352cc2b50f2448ce9cca760ac2",
+      "matchingAgent": "0x7da94452e0366341f703ED74ac5856DdD301310C",
+      "outcome": "settled 2026-12-10 goalMet=false (2 of 3 tUSD8); both pledges refunded to project wallet; escrow 0",
+      "pledgeAmount": "1.0 tUSD8",
+      "pledgeTx": "0x9793bc4fbf803758afca1f964ae7ac27ea15bd2c5b108bb635c4205ae1d9145e",
+      "refundTx": "0xe5f763cb5f8d7b4b82f94cfe6588907032b70453ebdcbe8149c25601753fc1b6",
+      "settleTx": "0x24b21231d40d5e43809bd3a4e41d2c1ae8ea6b98d730cb554ceefe3b0359fbbf"
+    },
+    {
+      "beneficiary": "0x7da94452e0366341f703ED74ac5856DdD301310C",
+      "createTx": "0x9bb8cd8aea23a393ea940cae6e4851379cdc439a95bb5ff79150110734e99404",
+      "goal": "0.5 tUSD8",
+      "id": 1,
+      "kind": "short success-path proof",
+      "matchCap": "0",
+      "matchingAgent": null,
+      "pledgeAmount": "0.5 tUSD8",
+      "pledgeTx": "0xb2661afdc275b9ef0b5c80726971ab1371362036866afb6053312d6c8be53583",
+      "settleTx": "0x6e477168a3b5d6d6a6a092df7aa196f4ddf3b166d9e60d9450a438fb1e6ed8e1",
+      "withdrawTx": "0x883a2cb30aff6bc01f28ff8f2571dba1e75941b9d8e3155bb564f17ded6a9ba3"
+    }
+  ],
+  "network": {
+    "chainId": 44005,
+    "explorer": "https://explorer-test.qday.info",
+    "name": "QDay Aevum Testnet",
+    "rpc": "https://rpc-test.qday.info"
+  },
+  "project": "SplitFund",
+  "splitfund": {
+    "address": "0xd9ec0d07e721a3d6ace930bc27d3b2aceeb7f376",
+    "deployBlock": 5281121,
+    "deployTx": "0xdbde417da35bc781c92085b571c388e252cfcc6f41fcb292eb2dc77a37ba7111",
+    "deployer": "0x7da94452e0366341f703ED74ac5856DdD301310C"
+  },
+  "token": {
+    "address": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "decimals": 6,
+    "symbol": "tUSD8"
+  }
+}
