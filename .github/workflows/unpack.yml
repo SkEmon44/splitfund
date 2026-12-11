@@ -10,6 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           unzip -o splitfund-repo.zip
+          mv .github/workflows/ci.yml docs/ci-workflow.yml
           rm splitfund-repo.zip .github/workflows/unpack.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
