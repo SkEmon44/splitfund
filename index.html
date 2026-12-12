@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitFund — all-or-nothing crowdfunding escrow</title>
+<meta name="description" content="SplitFund: all-or-nothing tUSD8 crowdfunding escrow with an AI matching agent, live on QDay Aevum Testnet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%230F2A43'/%3E%3Cpath d='M92 42 A58 58 0 0 0 92 158 Z' fill='%23fff'/%3E%3Cpath d='M104 42 A58 58 0 0 1 104 158 Z' fill='%2314C8A8' transform='translate(10 0)'/%3E%3C/svg%3E">
+<style>
+  :root{--navy:#0F2A43;--ink:#10222F;--teal:#0E9F8A;--teal2:#14C8A8;--mut:#5A7186;--line:#E3EBF2;--bg:#F7FAFC}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  header{background:var(--navy);color:#fff;padding:56px 24px 48px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  .lock{display:flex;align-items:center;gap:18px}
+  .lock svg{width:64px;height:64px;flex:none}
+  .word{font-size:44px;font-weight:700;letter-spacing:-1px}
+  .word span{color:var(--teal2)}
+  header p{margin-top:20px;font-size:19px;color:#C7D6E4;max-width:680px}
+  .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+  .btn.primary{background:var(--teal);color:#fff}
+  .btn.ghost{border:1.5px solid #3D5A75;color:#fff}
+  main{padding:44px 0 64px}
+  h2{font-size:24px;letter-spacing:-.4px;margin:36px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:15px}
+  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 8px}
+  .bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+  .meta{font-size:14px;color:var(--mut)}
+  .meta b{color:var(--ink)}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#E6F5F1;color:#087A68}
+  .badge.grey{background:#EDF2F7;color:var(--mut)}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#EDF2F7;padding:2px 7px;border-radius:6px;word-break:break-all}
+  a{color:var(--teal)}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px}
+  .live{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--teal2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="lock">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="44" fill="#16324F"/><path d="M92 42 A58 58 0 0 0 92 158 Z" fill="#fff"/><path d="M104 42 A58 58 0 0 1 104 158 Z" fill="#14C8A8" transform="translate(10 0)"/></svg>
+      <div class="word">Split<span>Fund</span></div>
+    </div>
+    <p>All-or-nothing crowdfunding escrow in tUSD8, with an AI matching agent that
+       doubles human pledges from its own balance — capped on-chain, refunded on a miss,
+       like everyone else's money.</p>
+    <div class="cta">
+      <a class="btn primary" href="splitfund/">Open the live app</a>
+      <a class="btn ghost" href="https://github.com/SkEmon44/splitfund">GitHub repo</a>
+      <a class="btn ghost" href="https://github.com/SkEmon44/splitfund/blob/main/docs/splitfund-demo.mp4">60s demo video</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="live"><span class="dot"></span><span id="liveNote">Reading campaigns live from QDay Aevum Testnet (chain 44005)…</span></div>
+  <h2>Campaigns on-chain right now</h2>
+  <div class="grid" id="campaigns"><div class="card"><p>Loading from the contract…</p></div></div>
+
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><h3>1 · Pledge into escrow</h3><p>A creator sets a goal, a deadline and a beneficiary. Anyone pledges tUSD8. Funds sit in the contract — nobody can move them early or change the terms.</p></div>
+    <div class="card"><h3>2 · Agent matches 1:1</h3><p>An AI matching agent automatically matches human pledges from its own balance, bounded by a match cap fixed on-chain at creation. It can never overspend.</p></div>
+    <div class="card"><h3>3 · All or nothing</h3><p>Goal met: the beneficiary withdraws the whole pot. Goal missed: every pledger — human or agent — reclaims exactly what they pledged, enforced by the contract.</p></div>
+  </div>
+
+  <h2>Verify it yourself</h2>
+  <div class="card">
+    <p>SplitFund contract<br><code>0xd9ec0d07e721a3d6ace930bc27d3b2aceeb7f376</code></p>
+    <p style="margin-top:12px">tUSD8 token<br><code>0x456569838f1d43009A91ebA4263147Afd7233483</code></p>
+    <p style="margin-top:12px">Explorer: <a href="https://explorer-test.qday.info/address/0xd9ec0d07e721a3d6ace930bc27d3b2aceeb7f376">explorer-test.qday.info</a>
+       · RPC: <code>https://rpc-test.qday.info</code></p>
+    <p style="margin-top:12px">Both paths are already proven on the real testnet: a goal-met campaign settled and withdrew,
+       and a goal-missed campaign settled and refunded every pledger. Transaction hashes are in the
+       <a href="https://github.com/SkEmon44/splitfund#readme">README</a>.</p>
+  </div>
+</main>
+<footer><div class="wrap">SplitFund · QDay Aevum Builder Challenge entry by SkEmon44 · Testnet only — tUSD8 has no monetary value.</div></footer>
+<script>
+const RPC = "https://rpc-test.qday.info";
+const CONTRACT = "0xd9ec0d07e721a3d6ace930bc27d3b2aceeb7f376";
+async function call(data){
+  const r = await fetch(RPC, {method:"POST", headers:{"content-type":"application/json"},
+    body: JSON.stringify({jsonrpc:"2.0", id:1, method:"eth_call", params:[{to:CONTRACT, data}, "latest"]})});
+  const j = await r.json();
+  if (j.error) throw new Error(j.error.message || "rpc error");
+  return j.result;
+}
+const word = (hex,i) => BigInt("0x" + hex.slice(2 + i*64, 2 + (i+1)*64));
+const addr = (hex,i) => "0x" + hex.slice(2 + i*64 + 24, 2 + (i+1)*64);
+const fmt = v => (Number(v) / 1e6).toLocaleString(undefined,{maximumFractionDigits:2});
+const short = a => a.slice(0,6) + "…" + a.slice(-4);
+(async () => {
+  const box = document.getElementById("campaigns");
+  try {
+    const count = Number(word(await call("0x7274e30d"), 0));
+    const cards = [];
+    for (let id = 0; id < count; id++) {
+      const h = await call("0x141961bc" + id.toString(16).padStart(64,"0"));
+      const goal = word(h,2), deadline = Number(word(h,3)), pledged = word(h,4);
+      const matchCap = word(h,6), matched = word(h,7);
+      const settled = word(h,8) === 1n, goalMet = word(h,9) === 1n, withdrawn = word(h,10) === 1n;
+      const pct = goal > 0n ? Math.min(100, Number(pledged * 100n / goal)) : 0;
+      const state = settled ? (goalMet ? (withdrawn ? "Goal met · withdrawn" : "Goal met · settled") : "Goal missed · refunds open")
+                            : (Date.now()/1000 > deadline ? "Ended · awaiting settle" : "Live");
+      cards.push(`<div class="card">
+        <span class="badge ${settled ? "grey" : ""}">${state}</span>
+        <h3 style="margin-top:10px">Campaign #${id}</h3>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <p class="meta"><b>${fmt(pledged)} tUSD8</b> pledged of <b>${fmt(goal)} tUSD8</b> goal (${pct}%)</p>
+        <p class="meta">Agent matched <b>${fmt(matched)}</b> of ${fmt(matchCap)} tUSD8 cap</p>
+        <p class="meta">Beneficiary ${short(addr(h,1))} · deadline ${new Date(deadline*1000).toLocaleDateString()}</p>
+      </div>`);
+    }
+    box.innerHTML = cards.join("") || '<div class="card"><p>No campaigns yet.</p></div>';
+    document.getElementById("liveNote").textContent =
+      `Live from QDay Aevum Testnet (chain 44005) · ${count} campaign${count===1?"":"s"} on contract ${short(CONTRACT)}`;
+  } catch (e) {
+    box.innerHTML = '<div class="card"><p>Could not reach the testnet RPC just now. The contract is still verifiable in the explorer below.</p></div>';
+    document.getElementById("liveNote").textContent = "Testnet RPC unreachable from this browser right now.";
+  }
+})();
+</script>
+</body>
+</html>

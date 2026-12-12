@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="SplitFund">
+  <!-- SplitFund mark: one pot, split cleanly in two. Left half held in escrow (navy),
+       right half released (teal), offset along the split line. -->
+  <g>
+    <path d="M100 20 A80 80 0 0 0 100 180 Z" fill="#0F2A43"/>
+    <path d="M116 20 A80 80 0 0 1 116 180 Z" fill="#0E9F8A" transform="translate(14 0)"/>
+  </g>
+  <text x="248" y="118" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5" fill="#0F2A43">Split<tspan fill="#0E9F8A">Fund</tspan></text>
+</svg>
