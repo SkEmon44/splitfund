@@ -1,3 +1,12 @@
+<p align="center"><img src="docs/assets/logo.svg" alt="SplitFund" width="420"></p>
+
+<p align="center">
+  <a href="https://skemon44.github.io/splitfund/"><b>Live demo</b></a> ·
+  <a href="https://raw.githack.com/SkEmon44/splitfund/main/docs/demo.html">Demo page (mirror)</a> ·
+  <a href="docs/splitfund-demo.mp4">60s demo video</a> ·
+  <a href="https://explorer-test.qday.info/address/0xd9ec0d07e721a3d6ace930bc27d3b2aceeb7f376">Contract on explorer</a>
+</p>
+
 # SplitFund — all-or-nothing crowdfunding with an AI matching agent
 
 **Entry for the QDay Aevum Builder Challenge #1** (DoraHacks) · Primary track:

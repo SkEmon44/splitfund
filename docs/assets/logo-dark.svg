@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="SplitFund">
+  <g>
+    <path d="M100 20 A80 80 0 0 0 100 180 Z" fill="#FFFFFF"/>
+    <path d="M116 20 A80 80 0 0 1 116 180 Z" fill="#14C8A8" transform="translate(14 0)"/>
+  </g>
+  <text x="248" y="118" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.5" fill="#FFFFFF">Split<tspan fill="#14C8A8">Fund</tspan></text>
+</svg>
